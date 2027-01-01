@@ -1,0 +1,313 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="robots" content="noindex, nofollow">
+  <title>Global Developer Admin — Hisab Kitab</title>
+  <link rel="stylesheet" href="/css/styles.css">
+  <style>
+    .household-selector-bar {
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+      background: var(--color-surface);
+      padding: 0.5rem 1rem;
+      border: 1px solid var(--color-border);
+      border-radius: var(--radius);
+      box-shadow: var(--shadow);
+    }
+    .household-select {
+      font-weight: 600;
+      color: var(--color-primary-dark);
+      padding: 0.35rem 0.6rem;
+      border-radius: var(--radius);
+      border: 1px solid var(--color-border);
+      background: #FAFAFA;
+      font-size: 0.85rem;
+      max-width: 260px;
+    }
+  </style>
+</head>
+<body>
+
+<div class="app-layout" id="app" style="display:none;">
+
+  <!-- ── Sidebar ──────────────────────────────────────────────── -->
+  <aside class="sidebar">
+    <div class="sidebar-logo">
+      <div class="app-name">🌐 Hisab Kitab</div>
+      <div class="app-subtitle">Developer Admin Back-Office</div>
+      <span class="sidebar-badge" style="background:#2E7D32;">Global Read-Only</span>
+    </div>
+
+    <nav class="sidebar-nav" role="navigation">
+      <div class="nav-section-label">Platform Directory</div>
+      <button class="nav-link active" data-view="directory">
+        <span class="nav-icon">🏡</span> All Households
+      </button>
+
+      <div class="nav-section-label">Household Inspection</div>
+      <button class="nav-link" data-view="dashboard">
+        <span class="nav-icon">📊</span> Farm Overview
+      </button>
+      <button class="nav-link" data-view="workers">
+        <span class="nav-icon">👷</span> Workers &amp; Ledger
+      </button>
+      <button class="nav-link" data-view="work-types">
+        <span class="nav-icon">🌿</span> Work Types &amp; Rates
+      </button>
+      <button class="nav-link" data-view="conflicts">
+        <span class="nav-icon">⚡</span> Sync Conflicts
+        <span class="nav-badge hidden" id="nav-conflict-badge">0</span>
+      </button>
+
+      <div class="nav-section-label">Diagnostics &amp; Backup</div>
+      <button class="nav-link" data-view="sync">
+        <span class="nav-icon">🔄</span> Sync Diagnostics
+      </button>
+      <button class="nav-link" data-view="audit">
+        <span class="nav-icon">📋</span> Audit Trail Log
+      </button>
+      <button class="nav-link" data-view="backup">
+        <span class="nav-icon">💾</span> Cloud JSON Backup
+      </button>
+      <button class="nav-link" data-view="recovery">
+        <span class="nav-icon">🛟</span> Recovery Protocols
+      </button>
+    </nav>
+
+    <div class="sidebar-footer">
+      <div class="user-info" id="sidebar-user">—</div>
+      <div class="user-info text-xs" style="color:#A5D6A7;">🔑 Developer Admin</div>
+      <button class="btn-signout" id="btn-sign-out">Sign out</button>
+    </div>
+  </aside>
+
+  <!-- ── Main content ──────────────────────────────────────────── -->
+  <main class="main-content">
+    <div class="topbar">
+      <div>
+        <div class="topbar-title" id="topbar-title">All Households</div>
+        <div class="topbar-meta" id="topbar-meta">Select a farm to inspect cloud-synced ledgers</div>
+      </div>
+
+      <div class="household-selector-bar" id="household-selector-container">
+        <span style="font-size: 0.8rem; font-weight: 600; color: var(--color-muted);">Active Farm:</span>
+        <select class="household-select" id="topbar-household-select" aria-label="Select Household to Inspect">
+          <option value="">(Loading farms…)</option>
+        </select>
+        <button class="btn btn-sm btn-secondary" id="btn-view-directory" title="Back to All Households">
+          🏡 Directory
+        </button>
+      </div>
+    </div>
+
+    <!-- Persistent read-only disclaimer banner -->
+    <div style="padding: 0 1.5rem; padding-top: 1rem;">
+      <div class="banner info">
+        <span class="banner-icon">ℹ️</span>
+        <div>
+          <strong>Global Developer Back-Office (Cloud-synced records only).</strong>
+          You have cross-tenant read access across all registered households. Records that exist
+          only offline on local phones are invisible until synced to Firestore.
+        </div>
+      </div>
+    </div>
+
+    <!-- Dynamic view container -->
+    <div class="page-content" id="view-container">
+      <!-- Views injected here by JS -->
+    </div>
+  </main>
+</div>
+
+<!-- Loading screen (shown until auth completes) -->
+<div id="loading-screen" style="
+  min-height:100vh; display:flex; align-items:center; justify-content:center;
+  background:#F8F9FA; flex-direction:column; gap:1rem;">
+  <div class="spinner"></div>
+  <div class="text-muted text-sm">Verifying developer credentials…</div>
+</div>
+
+<script type="module">
+  import { requireDeveloperAdmin, signOut, getDisplayName } from '/js/auth.js';
+  import { loadAllHouseholds, countConflicts } from '/js/firestore.js';
+  import { renderHouseholdDirectory } from '/js/views/household-directory-view.js';
+  import { renderDashboard }  from '/js/views/dashboard-view.js';
+  import { renderWorkers }    from '/js/views/workers-view.js';
+  import { renderWorkTypes }  from '/js/views/work-types-view.js';
+  import { renderConflicts }  from '/js/views/conflicts-view.js';
+  import { renderSync }       from '/js/views/sync-view.js';
+  import { renderAudit }      from '/js/views/audit-view.js';
+  import { renderBackup }     from '/js/views/backup-view.js';
+  import { renderRecovery }   from '/js/views/recovery-view.js';
+
+  // ── Session Guard ─────────────────────────────────────────────
+  requireDeveloperAdmin(async (user) => {
+    // Auth verified — show layout
+    document.getElementById('loading-screen').style.display = 'none';
+    document.getElementById('app').style.display = 'flex';
+
+    document.getElementById('sidebar-user').textContent =
+      user.email || getDisplayName(user);
+
+    let activeHouseholdId = null;
+    let householdsCache   = [];
+    let currentViewKey     = 'directory';
+
+    const container       = document.getElementById('view-container');
+    const topbarTitle     = document.getElementById('topbar-title');
+    const topbarMeta      = document.getElementById('topbar-meta');
+    const selectEl        = document.getElementById('topbar-household-select');
+    const conflictBadge   = document.getElementById('nav-conflict-badge');
+
+    // ── Load All Households & Populate Selector ───────────────────
+    async function refreshHouseholdsList() {
+      try {
+        householdsCache = await loadAllHouseholds();
+        selectEl.innerHTML = '';
+
+        if (householdsCache.length === 0) {
+          selectEl.innerHTML = '<option value="">(No cloud farms registered)</option>';
+          activeHouseholdId = null;
+        } else {
+          householdsCache.forEach(h => {
+            const opt = document.createElement('option');
+            opt.value = h.id;
+            opt.textContent = `${h.name || 'Unnamed Farm'} (${h.id.slice(0, 6)}…)`;
+            selectEl.appendChild(opt);
+          });
+
+          // Default to first household if none selected yet
+          if (!activeHouseholdId && householdsCache.length > 0) {
+            activeHouseholdId = householdsCache[0].id;
+          }
+          if (activeHouseholdId) {
+            selectEl.value = activeHouseholdId;
+          }
+        }
+      } catch (err) {
+        console.error('Error loading households:', err);
+        selectEl.innerHTML = '<option value="">(Error loading farms)</option>';
+      }
+    }
+
+    // Refresh conflict count badge for active household
+    async function refreshConflictBadge() {
+      if (!activeHouseholdId) {
+        conflictBadge.classList.add('hidden');
+        return;
+      }
+      try {
+        const c = await countConflicts(activeHouseholdId);
+        if (c.total > 0) {
+          conflictBadge.textContent = c.total;
+          conflictBadge.classList.remove('hidden');
+        } else {
+          conflictBadge.classList.add('hidden');
+        }
+      } catch (_) {
+        conflictBadge.classList.add('hidden');
+      }
+    }
+
+    // ── View Router ──────────────────────────────────────────────
+    const views = {
+      'directory': {
+        title: 'Registered Households Directory',
+        requiresHousehold: false,
+        render: (c, hId, nav) => renderHouseholdDirectory(c, (selectedId, selectedName) => {
+          activeHouseholdId = selectedId;
+          selectEl.value = selectedId;
+          navigate('dashboard');
+        }),
+      },
+      'dashboard':  { title: 'Farm Overview',      requiresHousehold: true, render: renderDashboard  },
+      'workers':    { title: 'Workers & Ledger',   requiresHousehold: true, render: renderWorkers    },
+      'work-types': { title: 'Work Types & Rates', requiresHousehold: true, render: renderWorkTypes  },
+      'conflicts':  { title: 'Sync Conflicts',     requiresHousehold: true, render: renderConflicts  },
+      'sync':       { title: 'Sync Diagnostics',   requiresHousehold: true, render: renderSync       },
+      'audit':      { title: 'Audit Trail Log',    requiresHousehold: true, render: renderAudit      },
+      'backup':     { title: 'Backup & Export',    requiresHousehold: true, render: renderBackup     },
+      'recovery':   { title: 'Recovery Protocols', requiresHousehold: true, render: renderRecovery   },
+    };
+
+    function navigate(viewKey) {
+      currentViewKey = viewKey;
+      const view = views[viewKey];
+      if (!view) return;
+
+      // Update active nav link styling
+      document.querySelectorAll('.nav-link').forEach(el => {
+        el.classList.toggle('active', el.dataset.view === viewKey);
+      });
+
+      // Handle views that require an active household
+      if (view.requiresHousehold && !activeHouseholdId) {
+        topbarTitle.textContent = 'Select a Farm';
+        topbarMeta.textContent  = 'Please select or inspect a household to view records';
+        container.innerHTML = `
+          <div class="empty-state">
+            <div style="font-size: 2.5rem; margin-bottom: 0.5rem;">🏡</div>
+            <h3>No Active Household Selected</h3>
+            <p class="text-muted">Please select a household from the topbar or directory to inspect its records.</p>
+            <button class="btn btn-primary mt-3" id="btn-go-to-directory">Go to Households Directory</button>
+          </div>
+        `;
+        document.getElementById('btn-go-to-directory')?.addEventListener('click', () => navigate('directory'));
+        return;
+      }
+
+      // Update topbar header
+      if (viewKey === 'directory') {
+        topbarTitle.textContent = view.title;
+        topbarMeta.textContent  = `${householdsCache.length} registered farms in Cloud Firestore`;
+      } else {
+        const curH = householdsCache.find(h => h.id === activeHouseholdId);
+        const name = curH?.name || 'Farm';
+        topbarTitle.textContent = `${name} — ${view.title}`;
+        topbarMeta.textContent  = `Household ID: ${activeHouseholdId}`;
+      }
+
+      container.innerHTML = '<div class="spinner-wrap"><div class="spinner"></div><p>Loading…</p></div>';
+      view.render(container, activeHouseholdId, navigate);
+      refreshConflictBadge();
+    }
+
+    // ── Event Listeners ──────────────────────────────────────────
+    // Nav buttons
+    document.querySelectorAll('.nav-link[data-view]').forEach(btn => {
+      btn.addEventListener('click', () => navigate(btn.dataset.view));
+    });
+
+    // Household dropdown change
+    selectEl.addEventListener('change', (e) => {
+      activeHouseholdId = e.target.value;
+      if (activeHouseholdId) {
+        if (currentViewKey === 'directory') {
+          navigate('dashboard');
+        } else {
+          navigate(currentViewKey);
+        }
+      }
+    });
+
+    // Directory shortcut in topbar
+    document.getElementById('btn-view-directory').addEventListener('click', () => {
+      navigate('directory');
+    });
+
+    // Sign out button
+    document.getElementById('btn-sign-out').addEventListener('click', () => {
+      if (confirm('Sign out of developer admin panel?')) signOut();
+    });
+
+    // Initial bootstrap
+    await refreshHouseholdsList();
+    navigate('directory');
+  });
+</script>
+
+</body>
+</html>

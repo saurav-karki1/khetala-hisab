@@ -1,0 +1,47 @@
+{
+  "project_info": {
+    "project_number": "578460108779",
+    "project_id": "khetala-hisab-kitab",
+    "storage_bucket": "khetala-hisab-kitab.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:578460108779:android:a7c51bb819616a0a8ebbae",
+        "android_client_info": {
+          "package_name": "com.khetala.digital_khetala_hisab_kitab"
+        }
+      },
+      "oauth_client": [
+        {
+          "client_id": "578460108779-el6i1krkhckfl2p8np7cp80tj2iu86uv.apps.googleusercontent.com",
+          "client_type": 1,
+          "android_info": {
+            "package_name": "com.khetala.digital_khetala_hisab_kitab",
+            "certificate_hash": "c7f5d5c0b160ef7b44ff71bc6584b21335e1cac5"
+          }
+        },
+        {
+          "client_id": "578460108779-isla3g0jplsve6d1eafnj7lg8n2h5ums.apps.googleusercontent.com",
+          "client_type": 3
+        }
+      ],
+      "api_key": [
+        {
+          "current_key": "AIzaSyAH1MuAF8gcC-LPluue5Q9DAU6PvZM5nIg"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": [
+            {
+              "client_id": "578460108779-isla3g0jplsve6d1eafnj7lg8n2h5ums.apps.googleusercontent.com",
+              "client_type": 3
+            }
+          ]
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}

@@ -1,0 +1,74 @@
+name: digital_khetala_hisab_kitab
+description: "Digitizes a handwritten worker-accounting notebook for agricultural and daily-wage workers. Tracks work records, earnings, payments, and balances with offline-first SQLite storage and Firestore sync."
+publish_to: 'none'
+
+version: 1.0.0+1
+
+environment:
+  sdk: ^3.10.7
+
+dependencies:
+  flutter:
+    sdk: flutter
+  flutter_localizations:
+    sdk: flutter
+
+  # --- Local persistence (primary data store) ---
+  drift: ^2.23.1                  # Type-safe SQLite ORM
+  sqlite3_flutter_libs: ^0.5.28   # SQLite native binaries for Android
+  path_provider: ^2.1.5           # Locate app document directory
+  path: ^1.9.1                    # Path manipulation utilities
+
+  # --- State management ---
+  flutter_riverpod: ^2.6.1        # Riverpod Flutter integration
+  riverpod_annotation: ^2.6.1     # Annotations for riverpod_generator
+
+  # --- Navigation ---
+  go_router: ^14.6.2              # Declarative routing with auth guards
+
+  # --- Firebase (free Spark plan only) ---
+  firebase_core: ^3.13.1          # Firebase app initialization
+  firebase_auth: ^5.5.3           # Email/password auth
+  google_sign_in: ^6.2.2          # Google Sign-In OAuth flow
+  cloud_firestore: ^5.6.9         # Multi-device sync endpoint
+
+  # --- Backup / Export ---
+  crypto: ^3.0.6                  # SHA-256 checksum for export integrity
+  share_plus: ^10.1.4             # Share export files and PDFs via platform sheet
+  file_picker: ^8.3.7             # Select import/backup file from device storage
+
+  # --- PDF generation ---
+  pdf: ^3.11.1                    # On-device PDF building (read-only operation)
+  printing: ^5.14.2               # Print/share generated PDFs
+
+  # --- Utilities ---
+  uuid: ^4.5.1                    # Client ID generation for idempotent sync
+  connectivity_plus: ^6.1.4       # Network status monitoring for sync trigger
+  intl: ^0.20.2                   # Localization and number/date formatting
+
+  # --- Calendar (pending vetting — see TECHNICAL.md #6) ---
+  nepali_utils: ^3.0.8            # BS ↔ AD calendar conversion
+  flutter_local_notifications: ^22.3.3
+  timezone: ^0.11.2
+  flutter_timezone: ^5.1.1
+
+dev_dependencies:
+  flutter_test:
+    sdk: flutter
+  flutter_lints: ^6.0.0           # Lint rules
+
+  # --- Code generation ---
+  drift_dev: ^2.23.1              # Drift table/DAO code generation
+  riverpod_generator: ^2.6.1      # @riverpod annotation code generation
+  build_runner: ^2.4.14           # Runs all code generators
+
+flutter:
+  uses-material-design: true
+  generate: true                  # Enables Flutter gen-l10n for ARB localization files
+
+  assets:
+    - assets/                     # Fonts, icons, translations (directory created separately)
+    - assets/fonts/
+
+dependency_overrides:
+  archive: ^4.0.10

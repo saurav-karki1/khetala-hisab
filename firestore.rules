@@ -1,0 +1,221 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+
+    // ── Helper functions ──────────────────────────────────────────────────
+
+    // Is the caller authenticated?
+    function isSignedIn() {
+      return request.auth != null;
+    }
+
+    // Is the caller an active member of a given household?
+    function isMember(householdId) {
+      let memberDoc = /databases/$(database)/documents/households/$(householdId)/members/$(request.auth.uid);
+      let householdDoc = /databases/$(database)/documents/households/$(householdId);
+      return isSignedIn() && (
+        (exists(memberDoc) && get(memberDoc).data.is_active == true) ||
+        (existsAfter(memberDoc) && getAfter(memberDoc).data.is_active == true) ||
+        (exists(householdDoc) && get(householdDoc).data.owner_uid == request.auth.uid) ||
+        (existsAfter(householdDoc) && getAfter(householdDoc).data.owner_uid == request.auth.uid)
+      );
+    }
+
+    // Is the caller the owner of a given household?
+    function isOwner(householdId) {
+      let memberDoc = /databases/$(database)/documents/households/$(householdId)/members/$(request.auth.uid);
+      let householdDoc = /databases/$(database)/documents/households/$(householdId);
+      return isSignedIn() && (
+        (exists(memberDoc) && get(memberDoc).data.role == 'owner' && get(memberDoc).data.is_active == true) ||
+        (existsAfter(memberDoc) && getAfter(memberDoc).data.role == 'owner' && getAfter(memberDoc).data.is_active == true) ||
+        (exists(householdDoc) && get(householdDoc).data.owner_uid == request.auth.uid) ||
+        (existsAfter(householdDoc) && getAfter(householdDoc).data.owner_uid == request.auth.uid)
+      );
+    }
+
+    // Is the caller the authorized platform developer administrator?
+    function isDeveloperAdmin() {
+      return isSignedIn() && (
+        request.auth.uid == 'Xift2zcr5WaErySDWGpMMrmgqq73' ||
+        (request.auth.token.email == 'sauravkarki279@gmail.com' && request.auth.token.email_verified == true)
+      );
+    }
+
+    // Does the incoming document's household_id match the path?
+    function householdIdMatches(householdId) {
+      return request.resource.data.household_id == householdId;
+    }
+
+    // ── Household root document ───────────────────────────────────────────
+    match /households/{householdId} {
+      // Developer admin, active members, or owner can get household doc
+      allow get: if isDeveloperAdmin()
+                 || isMember(householdId)
+                 || (isSignedIn() && resource.data.owner_uid == request.auth.uid);
+      // Developer admin can list all households; ordinary users can only list their own
+      allow list: if isDeveloperAdmin()
+                  || (isSignedIn() && resource.data.owner_uid == request.auth.uid);
+      // Owner can create or update (binding ceremony, name change)
+      allow create: if isSignedIn() && request.auth.uid == request.resource.data.owner_uid;
+      allow update: if isOwner(householdId);
+      // Delete is permanently prohibited
+      allow delete: if false;
+    }
+
+    // ── Members subcollection ─────────────────────────────────────────────
+    match /households/{householdId}/members/{uid} {
+      // Developer admin or members can read member doc
+      allow read: if isDeveloperAdmin()
+                  || isMember(householdId)
+                  || (isSignedIn() && request.auth.uid == uid);
+      // Owner can create and update member records; during initial linking ceremony, creator creates their own owner doc
+      allow create: if (isOwner(householdId) && householdIdMatches(householdId))
+                    || (isSignedIn() && request.auth.uid == uid && request.resource.data.role == 'owner' && householdIdMatches(householdId));
+      allow update: if isOwner(householdId) && householdIdMatches(householdId);
+      // No deletes — soft delete via is_active = false
+      allow delete: if false;
+    }
+
+    // ── Invite codes ──────────────────────────────────────────────────────
+    match /households/{householdId}/invites/{code} {
+      // Any authenticated user can read an invite (to accept it)
+      allow read: if isSignedIn();
+      // Only owner can create invites
+      allow create: if isOwner(householdId);
+      // Only the invited user (accepting) or owner can delete
+      allow delete: if isOwner(householdId) || isSignedIn();
+      // No updates to invite documents
+      allow update: if false;
+    }
+
+    // ── Financial records — Workers ───────────────────────────────────────
+    match /households/{householdId}/workers/{clientId} {
+      allow read: if isDeveloperAdmin() || isMember(householdId);
+      allow create: if isMember(householdId) && householdIdMatches(householdId);
+      // Update allowed for members; financial fields (opening_balance) restricted to owner
+      allow update: if isMember(householdId)
+          && householdIdMatches(householdId)
+          // Prevent members from changing opening_balance_paisa
+          && (isOwner(householdId)
+              || request.resource.data.opening_balance_paisa == resource.data.opening_balance_paisa);
+      allow delete: if false;
+    }
+
+    // ── Financial records — WorkTypes ─────────────────────────────────────
+    match /households/{householdId}/work_types/{clientId} {
+      allow read: if isDeveloperAdmin() || isMember(householdId);
+      allow create, update: if isOwner(householdId) && householdIdMatches(householdId);
+      allow delete: if false;
+    }
+
+    // ── Financial records — WorkerRateOverrides ───────────────────────────
+    match /households/{householdId}/worker_rate_overrides/{clientId} {
+      allow read: if isDeveloperAdmin() || isMember(householdId);
+      allow create, update: if isOwner(householdId) && householdIdMatches(householdId);
+      allow delete: if false;
+    }
+
+    // ── Financial records — WorkEntries ───────────────────────────────────
+    match /households/{householdId}/work_entries/{clientId} {
+      allow read: if isDeveloperAdmin() || isMember(householdId);
+      // Create: any member; must supply immutable financial fields correctly
+      allow create: if isMember(householdId)
+          && householdIdMatches(householdId)
+          && request.resource.data.earnings_paisa is int
+          && request.resource.data.earnings_paisa >= 0
+          && request.resource.data.applicable_rate_paisa is int
+          && request.resource.data.applicable_rate_paisa > 0;
+      // Update: only metadata fields (status, void_reason, updated_at, sync_status)
+      // Financial fields (earnings_paisa, applicable_rate_paisa) must not change
+      allow update: if isMember(householdId)
+          && householdIdMatches(householdId)
+          && request.resource.data.earnings_paisa == resource.data.earnings_paisa
+          && request.resource.data.applicable_rate_paisa == resource.data.applicable_rate_paisa
+          && request.resource.data.created_at == resource.data.created_at
+          // Void requires owner
+          && (resource.data.status == request.resource.data.status
+              || isOwner(householdId));
+      allow delete: if false;
+    }
+
+    // ── Financial records — PaymentEntries ────────────────────────────────
+    match /households/{householdId}/payment_entries/{clientId} {
+      allow read: if isDeveloperAdmin() || isMember(householdId);
+      allow create: if isMember(householdId)
+          && householdIdMatches(householdId)
+          && request.resource.data.amount_paisa is int
+          && request.resource.data.amount_paisa > 0;
+      allow update: if isMember(householdId)
+          && householdIdMatches(householdId)
+          && request.resource.data.amount_paisa == resource.data.amount_paisa
+          && request.resource.data.created_at == resource.data.created_at
+          && (resource.data.status == request.resource.data.status
+              || isOwner(householdId));
+      allow delete: if false;
+    }
+
+    // ── Audit Events (append-only) ────────────────────────────────────────
+    match /households/{householdId}/audit_events/{eventId} {
+      allow read: if isDeveloperAdmin() || isMember(householdId);
+      // Only create — never update or delete
+      allow create: if isMember(householdId) && householdIdMatches(householdId);
+      allow update, delete: if false;
+    }
+
+    // ── Sync Metadata (per-device) ────────────────────────────────────────
+    match /households/{householdId}/sync_metadata/{deviceId} {
+      allow read: if isDeveloperAdmin() || isMember(householdId);
+      allow write: if isMember(householdId);
+      allow delete: if false;
+    }
+
+    // ── Produce: Merchants ─────────────────────────────────────────────────
+    match /households/{householdId}/produce_merchants/{clientId} {
+      allow read: if isDeveloperAdmin() || isMember(householdId);
+      allow create, update: if isMember(householdId) && householdIdMatches(householdId);
+      allow delete: if false;
+    }
+
+    // ── Produce: Deliveries ────────────────────────────────────────────────
+    match /households/{householdId}/produce_deliveries/{clientId} {
+      allow read: if isDeveloperAdmin() || isMember(householdId);
+      allow create, update: if isMember(householdId) && householdIdMatches(householdId);
+      allow delete: if false;
+    }
+
+    // ── Produce: DeliveryItems ─────────────────────────────────────────────
+    match /households/{householdId}/produce_delivery_items/{clientId} {
+      allow read: if isDeveloperAdmin() || isMember(householdId);
+      allow create, update: if isMember(householdId) && householdIdMatches(householdId);
+      allow delete: if false;
+    }
+
+    // ── Produce: Settlements ───────────────────────────────────────────────
+    match /households/{householdId}/produce_settlements/{clientId} {
+      allow read: if isDeveloperAdmin() || isMember(householdId);
+      allow create: if isMember(householdId)
+          && householdIdMatches(householdId)
+          && request.resource.data.agreed_amount_paisa is int
+          && request.resource.data.agreed_amount_paisa >= 0;
+      allow update: if isMember(householdId)
+          && householdIdMatches(householdId)
+          && request.resource.data.agreed_amount_paisa == resource.data.agreed_amount_paisa
+          && request.resource.data.created_at == resource.data.created_at;
+      allow delete: if false;
+    }
+
+    // ── Produce: PaymentInstallments ───────────────────────────────────────
+    match /households/{householdId}/produce_payment_installments/{clientId} {
+      allow read: if isDeveloperAdmin() || isMember(householdId);
+      allow create: if isMember(householdId)
+          && householdIdMatches(householdId)
+          && request.resource.data.amount_paisa is int
+          && request.resource.data.amount_paisa > 0;
+      allow update: if isMember(householdId)
+          && householdIdMatches(householdId)
+          && request.resource.data.amount_paisa == resource.data.amount_paisa
+          && request.resource.data.created_at == resource.data.created_at;
+      allow delete: if false;
+    }
+  }
+}

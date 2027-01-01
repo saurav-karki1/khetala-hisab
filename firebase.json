@@ -1,0 +1,44 @@
+{
+  "firestore": {
+    "rules": "firestore.rules",
+    "indexes": "firestore.indexes.json"
+  },
+  "hosting": {
+    "public": "admin-panel",
+    "ignore": [
+      "firebase.json",
+      "**/.*",
+      "**/node_modules/**"
+    ],
+    "headers": [
+      {
+        "source": "**",
+        "headers": [
+          { "key": "X-Frame-Options",           "value": "DENY" },
+          { "key": "X-Content-Type-Options",     "value": "nosniff" },
+          { "key": "X-XSS-Protection",           "value": "1; mode=block" },
+          { "key": "Referrer-Policy",            "value": "no-referrer" },
+          { "key": "Permissions-Policy",         "value": "geolocation=(), microphone=(), camera=()" }
+        ]
+      },
+      {
+        "source": "**/*.html",
+        "headers": [
+          {
+            "key": "Cache-Control",
+            "value": "no-store, no-cache, must-revalidate"
+          }
+        ]
+      }
+    ],
+    "rewrites": [
+      { "source": "/",          "destination": "/index.html" },
+      { "source": "/dashboard", "destination": "/dashboard.html" },
+      { "source": "/workers",   "destination": "/dashboard.html" },
+      { "source": "/audit",     "destination": "/dashboard.html" },
+      { "source": "/sync",      "destination": "/dashboard.html" },
+      { "source": "/backup",    "destination": "/dashboard.html" },
+      { "source": "/recovery",  "destination": "/dashboard.html" }
+    ]
+  }
+}

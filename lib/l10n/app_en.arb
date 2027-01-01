@@ -1,0 +1,962 @@
+{
+  "@@locale": "en",
+  "appTitle": "Digital Khetala Hisab-Kitab",
+  "@appTitle": { "description": "Application title" },
+
+  "dashboard": "Dashboard",
+  "@dashboard": { "description": "Main dashboard screen title" },
+
+  "workers": "Workers",
+  "@workers": { "description": "Workers section label" },
+
+  "workEntries": "Work Entries",
+  "@workEntries": { "description": "Work entries section label" },
+
+  "payments": "Payments",
+  "@payments": { "description": "Payments section label" },
+
+  "reports": "Reports",
+  "@reports": { "description": "Reports section label" },
+
+  "adminPanel": "Admin Panel",
+  "@adminPanel": { "description": "Administrative panel screen title" },
+
+  "balance": "Balance",
+  "@balance": { "description": "Balance label" },
+
+  "balanceOwedToWorker": "रू {amount} owed to worker",
+  "@balanceOwedToWorker": {
+    "description": "Positive balance — money owed to worker",
+    "placeholders": { "amount": { "type": "String" } }
+  },
+
+  "balanceSettled": "Account settled",
+  "@balanceSettled": { "description": "Zero balance" },
+
+  "balanceAdvance": "रू {amount} advance paid",
+  "@balanceAdvance": {
+    "description": "Negative balance — worker has received more than earned",
+    "placeholders": { "amount": { "type": "String" } }
+  },
+
+  "syncAllSynced": "All synced",
+  "@syncAllSynced": { "description": "Sync status: all records synced" },
+
+  "syncPending": "{count} records pending sync",
+  "@syncPending": {
+    "description": "Sync status: records awaiting upload",
+    "placeholders": { "count": { "type": "int" } }
+  },
+
+  "syncError": "Sync error — tap for details",
+  "@syncError": { "description": "Sync status: error occurred" },
+
+  "syncQuotaExceeded": "Cloud sync temporarily unavailable. Records saved locally.",
+  "@syncQuotaExceeded": { "description": "Firestore free-tier quota exceeded" },
+
+  "syncConflicts": "Conflicts require attention",
+  "@syncConflicts": { "description": "Sync status: unresolved conflicts" },
+
+  "exportData": "Export / Backup Data",
+  "@exportData": { "description": "Admin panel: export action label" },
+
+  "importData": "Import / Restore from Backup",
+  "@importData": { "description": "Admin panel: import action label" },
+
+  "lastExport": "Last export: {timestamp}",
+  "@lastExport": {
+    "description": "Shows when the last export was done",
+    "placeholders": { "timestamp": { "type": "String" } }
+  },
+
+  "noExportWarning": "No backup exported in the last 7 days. Export your data now.",
+  "@noExportWarning": { "description": "Warning shown when no recent export exists" },
+
+  "confirmTypeToConfirm": "Type {word} to confirm",
+  "@confirmTypeToConfirm": {
+    "description": "Two-step confirmation instruction",
+    "placeholders": { "word": { "type": "String" } }
+  },
+
+  "errorChecksumMismatch": "Backup file is corrupted (checksum mismatch). Do not restore from this file.",
+  "@errorChecksumMismatch": { "description": "Import integrity check failure" },
+
+  "errorImportValidation": "Import failed: {reason}",
+  "@errorImportValidation": {
+    "description": "Import schema validation failure",
+    "placeholders": { "reason": { "type": "String" } }
+  },
+
+  "pdfReadOnlyNotice": "Generating this PDF does not mark the account as paid or settled.",
+  "@pdfReadOnlyNotice": { "description": "Notice shown before PDF generation" },
+
+  "activeWorkers": "Active Workers",
+  "@activeWorkers": { "description": "Active workers metric" },
+
+  "totalOwed": "Total Owed to Workers",
+  "@totalOwed": { "description": "Total earnings owed to workers" },
+
+  "totalAdvances": "Total Advances Paid",
+  "@totalAdvances": { "description": "Total advances paid to workers" },
+
+  "quickActions": "Quick Actions",
+  "@quickActions": { "description": "Quick actions section title" },
+
+  "addWorker": "Add Worker",
+  "@addWorker": { "description": "Add worker action" },
+
+  "recordWork": "Record Work",
+  "@recordWork": { "description": "Record work action" },
+
+  "recordPayment": "Record Payment",
+  "@recordPayment": { "description": "Record payment action" },
+
+  "recentActivity": "Recent Activity",
+  "@recentActivity": { "description": "Recent activity section title" },
+
+  "noRecentActivity": "No recent activity yet.",
+  "@noRecentActivity": { "description": "Empty state for recent activity" },
+
+  "viewAll": "View All",
+  "@viewAll": { "description": "View all link" },
+
+  "searchWorkers": "Search workers by name...",
+  "@searchWorkers": { "description": "Worker search placeholder" },
+
+  "noWorkersFound": "No workers found matching your search.",
+  "@noWorkersFound": { "description": "Worker search empty state" },
+
+  "noWorkersYet": "No workers registered yet.",
+  "@noWorkersYet": { "description": "Empty worker list message" },
+
+  "addFirstWorker": "Tap below to add your first worker.",
+  "@addFirstWorker": { "description": "Call to action for empty worker list" },
+
+  "workerName": "Worker Name",
+  "@workerName": { "description": "Worker name field" },
+
+  "phoneOptional": "Phone Number (Optional)",
+  "@phoneOptional": { "description": "Worker phone field" },
+
+  "openingBalance": "Opening Balance (Whole Rupees)",
+  "@openingBalance": { "description": "Worker opening balance input" },
+
+  "openingBalanceHint": "Enter prior ledger balance (0 if none)",
+  "@openingBalanceHint": { "description": "Opening balance field hint" },
+
+  "openingBalanceType": "Opening Balance Type",
+  "@openingBalanceType": { "description": "Type of opening balance" },
+
+  "owedToWorker": "Owed to Worker",
+  "@owedToWorker": { "description": "Option for opening balance owed" },
+
+  "advancePaid": "Advance / Excess Paid",
+  "@advancePaid": { "description": "Option for opening balance advance" },
+
+  "isActive": "Active Account",
+  "@isActive": { "description": "Worker active switch label" },
+
+  "editWorker": "Edit Worker",
+  "@editWorker": { "description": "Edit worker title" },
+
+  "workerDetails": "Worker Details",
+  "@workerDetails": { "description": "Worker profile details title" },
+
+  "workHistory": "Work History",
+  "@workHistory": { "description": "Work history tab" },
+
+  "paymentHistory": "Payment History",
+  "@paymentHistory": { "description": "Payment history tab" },
+
+  "noWorkRecords": "No work records recorded for this worker.",
+  "@noWorkRecords": { "description": "Empty work records state" },
+
+  "noPaymentRecords": "No payments recorded for this worker.",
+  "@noPaymentRecords": { "description": "Empty payment records state" },
+
+  "saveWorker": "Save Worker",
+  "@saveWorker": { "description": "Save worker button" },
+
+  "workerSaved": "Worker saved successfully.",
+  "@workerSaved": { "description": "Worker save snackbar" },
+
+  "workTypesTitle": "Work Types & Rates",
+  "@workTypesTitle": { "description": "Work types screen title" },
+
+  "addWorkType": "Add Work Type",
+  "@addWorkType": { "description": "Add work type action" },
+
+  "editWorkType": "Edit Work Type",
+  "@editWorkType": { "description": "Edit work type title" },
+
+  "nameEnglish": "Name (English)",
+  "@nameEnglish": { "description": "English name field" },
+
+  "nameNepali": "Name (Nepali)",
+  "@nameNepali": { "description": "Nepali name field" },
+
+  "defaultRate": "Default Rate (रू per unit)",
+  "@defaultRate": { "description": "Default rate field" },
+
+  "unitEnglish": "Unit (English, e.g. day, kg)",
+  "@unitEnglish": { "description": "English unit field" },
+
+  "unitNepali": "Unit (Nepali, e.g. दिन, किलो)",
+  "@unitNepali": { "description": "Nepali unit field" },
+
+  "saveWorkType": "Save Work Type",
+  "@saveWorkType": { "description": "Save work type button" },
+
+  "workTypeSaved": "Work type saved successfully.",
+  "@workTypeSaved": { "description": "Work type saved snackbar" },
+
+  "rateOverrides": "Rate Overrides",
+  "@rateOverrides": { "description": "Rate overrides screen/button label" },
+
+  "addRateOverride": "Add Rate Override",
+  "@addRateOverride": { "description": "Add rate override action" },
+
+  "overrideRate": "Custom Rate (रू per unit)",
+  "@overrideRate": { "description": "Rate override amount field" },
+
+  "effectiveFrom": "Effective From Date",
+  "@effectiveFrom": { "description": "Rate override start date" },
+
+  "effectiveTo": "Effective To Date (Optional)",
+  "@effectiveTo": { "description": "Rate override end date" },
+
+  "noOverrides": "No custom rate overrides configured.",
+  "@noOverrides": { "description": "Empty rate overrides state" },
+
+  "saveRateOverride": "Save Rate Override",
+  "@saveRateOverride": { "description": "Save rate override button" },
+
+  "rateOverrideSaved": "Rate override saved successfully.",
+  "@rateOverrideSaved": { "description": "Rate override saved snackbar" },
+
+  "recordWorkTitle": "Record Work Entry",
+  "@recordWorkTitle": { "description": "Record work screen title" },
+
+  "selectWorker": "Select Worker",
+  "@selectWorker": { "description": "Worker dropdown label" },
+
+  "selectWorkType": "Select Work Type",
+  "@selectWorkType": { "description": "Work type dropdown label" },
+
+  "workDate": "Work Date",
+  "@workDate": { "description": "Work date picker label" },
+
+  "attendanceType": "Attendance Type",
+  "@attendanceType": { "description": "Attendance type dropdown label" },
+
+  "fullDay": "Full Day",
+  "@fullDay": { "description": "Full day attendance option" },
+
+  "partialDay": "Partial Day",
+  "@partialDay": { "description": "Partial day attendance option" },
+
+  "manualAttendance": "Manual",
+  "@manualAttendance": { "description": "Manual attendance option" },
+
+  "workAmount": "Work Quantity / Amount",
+  "@workAmount": { "description": "Quantity input label" },
+
+  "workAmountHint": "e.g. 1, 1.5, 0.5",
+  "@workAmountHint": { "description": "Quantity input hint" },
+
+  "applicableRate": "Applicable Rate",
+  "@applicableRate": { "description": "Applicable rate label" },
+
+  "customOverrideApplied": "Custom worker rate override applied",
+  "@customOverrideApplied": { "description": "Indicator when override rate applies" },
+
+  "manualEarningsToggle": "Manual Earnings Override",
+  "@manualEarningsToggle": { "description": "Switch for manual earnings override" },
+
+  "manualEarningsAmount": "Manual Earnings (Whole Rupees)",
+  "@manualEarningsAmount": { "description": "Manual earnings input label" },
+
+  "earningsPreview": "Earnings Preview",
+  "@earningsPreview": { "description": "Earnings calculation preview label" },
+
+  "notesOptional": "Notes (Optional)",
+  "@notesOptional": { "description": "Notes input label" },
+
+  "saveWorkEntry": "Save Work Record",
+  "@saveWorkEntry": { "description": "Save work entry button" },
+
+  "workEntrySaved": "Work entry recorded successfully.",
+  "@workEntrySaved": { "description": "Work entry saved snackbar" },
+
+  "recordPaymentTitle": "Record Payment",
+  "@recordPaymentTitle": { "description": "Record payment screen title" },
+
+  "paymentDate": "Payment Date",
+  "@paymentDate": { "description": "Payment date picker label" },
+
+  "paymentType": "Payment Type",
+  "@paymentType": { "description": "Payment type dropdown label" },
+
+  "regularPayment": "Regular Payment (ज्याला भुक्तानी)",
+  "@regularPayment": { "description": "Payment type regular" },
+
+  "advancePayment": "Advance Payment (पेश्की)",
+  "@advancePayment": { "description": "Payment type advance" },
+
+  "excessRecovery": "Excess Recovery (फिर्ता)",
+  "@excessRecovery": { "description": "Payment type recovery" },
+
+  "paymentAmount": "Payment Amount (Whole Rupees)",
+  "@paymentAmount": { "description": "Payment amount field" },
+
+  "paymentAmountHint": "e.g. 500, 1000",
+  "@paymentAmountHint": { "description": "Payment amount field hint" },
+
+  "savePayment": "Save Payment",
+  "@savePayment": { "description": "Save payment button" },
+
+  "paymentSaved": "Payment recorded successfully.",
+  "@paymentSaved": { "description": "Payment saved snackbar" },
+
+  "transactions": "Transactions",
+  "@transactions": { "description": "Transactions navigation label" },
+
+  "transactionHistory": "Transaction History",
+  "@transactionHistory": { "description": "Transaction history title" },
+
+  "filterAll": "All",
+  "@filterAll": { "description": "Filter option all" },
+
+  "filterWork": "Work Only",
+  "@filterWork": { "description": "Filter option work" },
+
+  "filterPayments": "Payments Only",
+  "@filterPayments": { "description": "Filter option payments" },
+
+  "statusActive": "Active",
+  "@statusActive": { "description": "Entry status active" },
+
+  "statusVoided": "Voided",
+  "@statusVoided": { "description": "Entry status voided" },
+
+  "statusCorrected": "Corrected",
+  "@statusCorrected": { "description": "Entry status corrected" },
+
+  "voidEntry": "Void Entry",
+  "@voidEntry": { "description": "Void entry action" },
+
+  "voidReason": "Reason for Voiding (Mandatory)",
+  "@voidReason": { "description": "Void reason label" },
+
+  "voidReasonHint": "e.g. Duplicate entry, incorrect worker selected",
+  "@voidReasonHint": { "description": "Void reason field hint" },
+
+  "confirmVoid": "Confirm Void",
+  "@confirmVoid": { "description": "Confirm void button" },
+
+  "entryVoided": "Entry marked as voided.",
+  "@entryVoided": { "description": "Void success snackbar" },
+
+  "correctEntry": "Correct Entry",
+  "@correctEntry": { "description": "Correct entry action" },
+
+  "entryCorrected": "Entry marked as corrected.",
+  "@entryCorrected": { "description": "Correction success snackbar" },
+
+  "noTransactions": "No transactions found matching the filter.",
+  "@noTransactions": { "description": "Empty transactions message" },
+
+  "settings": "Settings",
+  "@settings": { "description": "Settings navigation title" },
+
+  "language": "Language / भाषा",
+  "@language": { "description": "Language setting label" },
+
+  "theme": "Theme",
+  "@theme": { "description": "Theme setting label" },
+
+  "themeSystem": "System Default",
+  "@themeSystem": { "description": "System theme option" },
+
+  "themeLight": "Light Theme",
+  "@themeLight": { "description": "Light theme option" },
+
+  "themeDark": "Dark Theme",
+  "@themeDark": { "description": "Dark theme option" },
+
+  "householdInfo": "Household / Farm Information",
+  "@householdInfo": { "description": "Household section title" },
+
+  "backupSection": "Offline Backup & Recovery",
+  "@backupSection": { "description": "Backup section title" },
+
+  "exportBackup": "Export Backup File (JSON)",
+  "@exportBackup": { "description": "Export button title" },
+
+  "exportSubtitle": "Save an encrypted JSON backup file with SHA-256 integrity checksum.",
+  "@exportSubtitle": { "description": "Export button subtitle" },
+
+  "restoreBackup": "Restore / Import from Backup",
+  "@restoreBackup": { "description": "Restore button title" },
+
+  "restoreSubtitle": "Merge records from a previous backup file into local storage.",
+  "@restoreSubtitle": { "description": "Restore button subtitle" },
+
+  "backupExportSuccess": "Backup exported successfully: {filename}",
+  "@backupExportSuccess": {
+    "description": "Backup export success message",
+    "placeholders": { "filename": { "type": "String" } }
+  },
+
+  "restorePreviewTitle": "Confirm Backup Restoration",
+  "@restorePreviewTitle": { "description": "Restore preview dialog title" },
+
+  "restorePreviewText": "This backup contains {newCount} new records and {duplicateCount} records already stored locally.",
+  "@restorePreviewText": {
+    "description": "Restore preview counts",
+    "placeholders": {
+      "newCount": { "type": "int" },
+      "duplicateCount": { "type": "int" }
+    }
+  },
+
+  "restoreMergeNotice": "Safe Merge Policy: Existing financial records will NOT be overwritten or deleted. Duplicates will be safely skipped.",
+  "@restoreMergeNotice": { "description": "Merge explanation" },
+
+  "restoreSuccess": "Restored successfully: {inserted} records added, {skipped} duplicate records skipped.",
+  "@restoreSuccess": {
+    "description": "Restore success message",
+    "placeholders": {
+      "inserted": { "type": "int" },
+      "skipped": { "type": "int" }
+    }
+  },
+
+  "auditLogs": "Audit Trail Log",
+  "@auditLogs": { "description": "Audit trail menu item" },
+
+  "auditLogsTitle": "System Audit Trail",
+  "@auditLogsTitle": { "description": "Audit trail screen title" },
+
+  "noAuditEvents": "No audit events logged yet.",
+  "@noAuditEvents": { "description": "Empty audit events state" },
+
+  "cancel": "Cancel",
+  "@cancel": { "description": "Cancel button" },
+
+  "confirm": "Confirm",
+  "@confirm": { "description": "Confirm button" },
+
+  "save": "Save",
+  "@save": { "description": "Generic save button" },
+
+  "loading": "Loading data...",
+  "@loading": { "description": "Generic loading state" },
+
+  "error": "Error: {error}",
+  "@error": {
+    "description": "Generic error message",
+    "placeholders": { "error": { "type": "String" } }
+  },
+
+  "retry": "Retry",
+  "@retry": { "description": "Retry button" },
+
+  "requiredField": "This field is required",
+  "@requiredField": { "description": "Required validation error" },
+
+  "invalidAmount": "Please enter a valid whole rupee amount",
+  "@invalidAmount": { "description": "Invalid amount error" },
+
+  "invalidNumber": "Please enter a valid positive number",
+  "@invalidNumber": { "description": "Invalid quantity error" },
+
+  "accountSection": "Account & Sync Session",
+  "@accountSection": { "description": "Account section title in settings" },
+
+  "signedInAs": "Signed in as {email}",
+  "@signedInAs": {
+    "description": "Session signed in text",
+    "placeholders": { "email": { "type": "String" } }
+  },
+
+  "guestMode": "Offline / Guest Mode",
+  "@guestMode": { "description": "Guest mode title" },
+
+  "guestModeSubtitle": "All records are stored locally on this device.",
+  "@guestModeSubtitle": { "description": "Guest mode explanatory text" },
+
+  "signIn": "Sign In",
+  "@signIn": { "description": "Sign in button" },
+
+  "signUp": "Create Account",
+  "@signUp": { "description": "Sign up button" },
+
+  "signOut": "Sign Out",
+  "@signOut": { "description": "Sign out button" },
+
+  "signOutConfirmTitle": "Sign Out",
+  "@signOutConfirmTitle": { "description": "Sign out confirmation title" },
+
+  "signOutConfirmMessage": "Signing out will not delete your local records or change your local household.",
+  "@signOutConfirmMessage": { "description": "Sign out confirmation text" },
+
+  "email": "Email Address",
+  "@email": { "description": "Email input field label" },
+
+  "password": "Password",
+  "@password": { "description": "Password input field label" },
+
+  "confirmPassword": "Confirm Password",
+  "@confirmPassword": { "description": "Confirm password input field label" },
+
+  "signInWithGoogle": "Sign in with Google",
+  "@signInWithGoogle": { "description": "Google sign in button" },
+
+  "continueOffline": "Continue Offline",
+  "@continueOffline": { "description": "Continue without signing in button" },
+
+  "dontHaveAccount": "Don't have an account? Sign Up",
+  "@dontHaveAccount": { "description": "Link to registration" },
+
+  "alreadyHaveAccount": "Already have an account? Sign In",
+  "@alreadyHaveAccount": { "description": "Link to login" },
+
+  "passwordsDoNotMatch": "Passwords do not match",
+  "@passwordsDoNotMatch": { "description": "Password mismatch error" },
+
+  "passwordTooShort": "Password must be at least 6 characters",
+  "@passwordTooShort": { "description": "Password too short error" },
+
+  "invalidEmail": "Please enter a valid email address",
+  "@invalidEmail": { "description": "Invalid email error" },
+
+  "signInSuccess": "Signed in successfully",
+  "@signInSuccess": { "description": "Sign in success message" },
+
+  "signUpSuccess": "Account created successfully",
+  "@signUpSuccess": { "description": "Sign up success message" },
+
+  "signOutSuccess": "Signed out successfully",
+  "@signOutSuccess": { "description": "Sign out success message" },
+
+  "linkHousehold": "Link Household to Cloud",
+  "@linkHousehold": { "description": "Link household section header" },
+
+  "linkHouseholdSubtitle": "Link this local household to your Firebase account to enable multi-device sync and cloud backup.",
+  "@linkHouseholdSubtitle": { "description": "Link household description" },
+
+  "linkHouseholdAction": "Link to My Account",
+  "@linkHouseholdAction": { "description": "Link household button label" },
+
+  "linkHouseholdConfirmTitle": "Link Household to Cloud",
+  "@linkHouseholdConfirmTitle": { "description": "Link household dialog title" },
+
+  "linkHouseholdConfirmMessage": "This will link this household to your account ({email}). All local records will be registered under your identity for cloud synchronization. This action is recorded in the audit log.\n\nType LINK to confirm:",
+  "@linkHouseholdConfirmMessage": {
+    "description": "Link household confirmation message",
+    "placeholders": {
+      "email": { "type": "String" }
+    }
+  },
+
+  "typeLinkToConfirm": "Type LINK to confirm",
+  "@typeLinkToConfirm": { "description": "Type LINK input hint" },
+
+  "linkHouseholdSuccess": "Household linked to your account successfully.",
+  "@linkHouseholdSuccess": { "description": "Link household success message" },
+
+  "householdLinkedBadge": "Linked to Cloud (Owner)",
+  "@householdLinkedBadge": { "description": "Status badge when household is linked" },
+
+  "cloudSyncSection": "Cloud Synchronization",
+  "@cloudSyncSection": { "description": "Cloud synchronization section header" },
+
+  "syncNow": "Sync Now",
+  "@syncNow": { "description": "Manual sync button label" },
+
+  "syncing": "Synchronizing with cloud...",
+  "@syncing": { "description": "Sync in progress message" },
+
+  "syncSuccess": "Synced successfully ({count} records pushed).",
+  "@syncSuccess": {
+    "description": "Sync success message",
+    "placeholders": {
+      "count": { "type": "int" }
+    }
+  },
+
+  "pendingChangesCount": "{count} changes pending cloud upload",
+  "@pendingChangesCount": {
+    "description": "Pending changes count indicator",
+    "placeholders": {
+      "count": { "type": "int" }
+    }
+  },
+
+  "syncAllUpToDate": "All records synced with cloud.",
+  "@syncAllUpToDate": { "description": "All records up to date indicator" },
+
+  "workTypes": "Work Types",
+  "@workTypes": { "description": "Bottom navigation label for work types" },
+
+  "monthlyTotal": "Monthly Total",
+  "@monthlyTotal": { "description": "Total earnings for a month in the work ledger" },
+
+  "recordsCount": "{count} records",
+  "@recordsCount": {
+    "description": "Number of work records",
+    "placeholders": { "count": { "type": "int" } }
+  },
+
+  "daysWorked": "{days} days",
+  "@daysWorked": {
+    "description": "Number of days worked",
+    "placeholders": { "days": { "type": "String" } }
+  },
+
+  "workRecordDetails": "Work Record Details",
+  "@workRecordDetails": { "description": "Title for work record details bottom sheet" },
+
+  "task": "Task",
+  "@task": { "description": "Task label" },
+
+  "balanceConflictWarning": "Balance uncertain — unresolved sync conflicts exist. Conflicted entries are excluded until resolved.",
+  "@balanceConflictWarning": { "description": "Warning banner on worker details when balance has pending conflicts" },
+
+  "conflictsPending": "Conflicts Pending ({count})",
+  "@conflictsPending": {
+    "description": "Conflict count badge/chip",
+    "placeholders": { "count": { "type": "int" } }
+  },
+
+  "conflictsRequireAttention": "Sync conflicts require manual resolution.",
+  "@conflictsRequireAttention": { "description": "Subtitle or description for conflicts requiring attention" },
+
+  "conflictResolution": "Conflict Resolution",
+  "@conflictResolution": { "description": "Title for conflict resolution screen" },
+
+  "noConflictsPending": "No Pending Conflicts",
+  "@noConflictsPending": { "description": "Empty state title when no conflicts exist" },
+
+  "noConflictsDescription": "All financial records and settings are fully reconciled across your devices.",
+  "@noConflictsDescription": { "description": "Empty state description when no conflicts exist" },
+
+  "resolveConflict": "Resolve Conflict",
+  "@resolveConflict": { "description": "Button to resolve conflict" },
+
+  "reviewConflicts": "Review Conflicts",
+  "@reviewConflicts": { "description": "Button to review conflicts" },
+
+  "thisDevice": "This Phone",
+  "@thisDevice": { "description": "Label for local version of conflicted record" },
+
+  "cloudVersion": "Cloud / Other Phone",
+  "@cloudVersion": { "description": "Label for remote version of conflicted record" },
+
+  "keepThisVersion": "Keep This Phone's Version",
+  "@keepThisVersion": { "description": "Action to keep local version" },
+
+  "applyCloudVersion": "Apply Cloud Version",
+  "@applyCloudVersion": { "description": "Action to apply remote cloud version" },
+
+  "conflictResolved": "Conflict resolved successfully.",
+  "@conflictResolved": { "description": "Message after resolving conflict" },
+
+  "confirmResolutionTitle": "Confirm Choice",
+  "@confirmResolutionTitle": { "description": "Dialog title for confirming conflict resolution choice" },
+
+  "confirmResolutionMessage": "Are you sure? This choice will be logged in the audit trail and synced across devices.",
+  "@confirmResolutionMessage": { "description": "Dialog message for confirming conflict resolution choice" },
+
+  "cloudHouseholdFoundTitle": "Cloud Household Available",
+  "@cloudHouseholdFoundTitle": { "description": "Title when cloud household is found for user" },
+
+  "cloudHouseholdFoundSubtitle": "Found '{name}' linked to your Google account.",
+  "@cloudHouseholdFoundSubtitle": {
+    "description": "Subtitle when cloud household is found",
+    "placeholders": {
+      "name": { "type": "String" }
+    }
+  },
+
+  "connectAndSync": "Connect & Download Data",
+  "@connectAndSync": { "description": "Button to connect to existing cloud household" },
+
+  "connectHouseholdConfirmTitle": "Connect to {name}?",
+  "@connectHouseholdConfirmTitle": {
+    "description": "Dialog title for connecting to cloud household",
+    "placeholders": {
+      "name": { "type": "String" }
+    }
+  },
+
+  "connectHouseholdConfirmMessage": "This phone will download all workers, rates, and transaction history from your shared Google account. Local records will remain safe.",
+  "@connectHouseholdConfirmMessage": { "description": "Dialog message for connecting to cloud household" },
+
+  "cloudConnectedSuccess": "Connected to {name} and data downloaded.",
+  "@cloudConnectedSuccess": {
+    "description": "Success message after connecting to cloud household",
+    "placeholders": {
+      "name": { "type": "String" }
+    }
+  },
+
+  "generateStatement": "Statement (PDF)",
+  "@generateStatement": { "description": "Action to open worker PDF statement" },
+
+  "statementTitle": "Worker Statement",
+  "@statementTitle": { "description": "Title of worker statement screen" },
+
+  "periodAllTime": "All Time",
+  "@periodAllTime": { "description": "All time statement period" },
+
+  "periodThisMonth": "This Month (BS)",
+  "@periodThisMonth": { "description": "Current Bikram Sambat month period" },
+
+  "periodCustom": "Custom Period",
+  "@periodCustom": { "description": "Custom date range period" },
+
+  "preparingLedger": "Preparing your ledger...",
+  "@preparingLedger": { "description": "Startup loading status" },
+
+  "appTagline": "Offline Agricultural Accounting",
+  "@appTagline": { "description": "Application tagline" },
+
+  "deleteWorkEntry": "Delete Work Entry",
+  "@deleteWorkEntry": { "description": "Action to delete work entry" },
+
+  "totalEarnings": "Total Earnings",
+  "@totalEarnings": { "description": "Total earnings label" },
+
+  "deleteWorkEntryWarning": "Deleting this entry will remove {amount} from the worker's earnings and balance, and update dashboard totals. This action will be recorded in the audit log.",
+  "@deleteWorkEntryWarning": {
+    "description": "Warning when deleting work entry",
+    "placeholders": {
+      "amount": { "type": "String" }
+    }
+  },
+
+  "deleteWorkEntrySuccess": "Work entry deleted successfully.",
+  "@deleteWorkEntrySuccess": { "description": "Work entry deletion success" },
+
+  "archiveWorker": "Archive Worker",
+  "@archiveWorker": { "description": "Action to archive worker" },
+
+  "archiveWorkerPrompt": "Archive \"{name}\"? The worker will be hidden from active lists and attendance forms. All work records, payments, and balance history will be preserved. You can restore them anytime from the Archived list.",
+  "@archiveWorkerPrompt": {
+    "description": "Confirmation prompt for archiving worker",
+    "placeholders": {
+      "name": { "type": "String" }
+    }
+  },
+
+  "restoreWorker": "Restore Worker",
+  "@restoreWorker": { "description": "Action to unarchive worker" },
+
+  "restoreWorkerSuccess": "Worker restored to active list.",
+  "@restoreWorkerSuccess": { "description": "Worker unarchived success" },
+
+  "workerArchivedSuccess": "Worker archived successfully.",
+  "@workerArchivedSuccess": { "description": "Worker archived success" },
+
+  "deleteWorker": "Permanently Delete Worker",
+  "@deleteWorker": { "description": "Action to permanently delete worker" },
+
+  "deleteWorkerPermanentBlocked": "Permanent Deletion Blocked",
+  "@deleteWorkerPermanentBlocked": { "description": "Title when deletion is blocked" },
+
+  "deleteWorkerBlockedReason": "This worker has existing financial records ({workCount} work entries, {payCount} payments, balance: {balance}). In accordance with financial accounting standards and data integrity rules, workers with financial records cannot be permanently deleted. You can Archive this worker instead to hide them while keeping all records intact.",
+  "@deleteWorkerBlockedReason": {
+    "description": "Explanation why worker deletion is blocked",
+    "placeholders": {
+      "workCount": { "type": "int" },
+      "payCount": { "type": "int" },
+      "balance": { "type": "String" }
+    }
+  },
+
+  "archiveWorkerInstead": "Archive Worker Instead",
+  "@archiveWorkerInstead": { "description": "Alternative option to archive" },
+
+  "deleteWorkerConfirmTitle": "Confirm Permanent Deletion",
+  "@deleteWorkerConfirmTitle": { "description": "Confirmation dialog title for permanent deletion" },
+
+  "deleteWorkerConfirmWarning": "Are you sure you want to permanently delete \"{name}\"? This worker has 0 financial records and will be completely deleted from this device and the cloud. This action CANNOT be undone.",
+  "@deleteWorkerConfirmWarning": {
+    "description": "Confirmation warning for permanent deletion",
+    "placeholders": {
+      "name": { "type": "String" }
+    }
+  },
+
+  "reauthOwnerTitle": "Account Owner Verification",
+  "@reauthOwnerTitle": { "description": "Title for owner re-auth" },
+
+  "reauthOwnerPrompt": "To authorize this permanent deletion, verify your account ownership.",
+  "@reauthOwnerPrompt": { "description": "Prompt for re-authentication" },
+
+  "reauthWithGoogle": "Verify with Google",
+  "@reauthWithGoogle": { "description": "Button to verify with Google" },
+
+  "reauthWithPassword": "Verify with Password",
+  "@reauthWithPassword": { "description": "Button to verify with Password" },
+
+  "enterPasswordPrompt": "Enter your account password to authorize deletion:",
+  "@enterPasswordPrompt": { "description": "Prompt for password" },
+
+  "typeDeleteToConfirm": "Type DELETE to confirm:",
+  "@typeDeleteToConfirm": { "description": "Prompt to type DELETE" },
+
+  "workerDeletedSuccess": "Worker permanently deleted.",
+  "@workerDeletedSuccess": { "description": "Success message for worker deletion" },
+
+  "archivedBadge": "Archived",
+  "@archivedBadge": { "description": "Badge for archived worker" },
+
+  "activeTab": "Active",
+  "@activeTab": { "description": "Tab for active workers" },
+
+  "archivedTab": "Archived",
+  "@archivedTab": { "description": "Tab for archived workers" },
+
+  "noArchivedWorkers": "No archived workers",
+  "@noArchivedWorkers": { "description": "Empty state for archived workers" },
+
+  "archivedWorkerBanner": "This worker is archived and hidden from active lists.",
+  "@archivedWorkerBanner": { "description": "Banner message on archived worker profile" },
+
+  "dailyReminders": "Daily Work Reminders",
+  "@dailyReminders": { "description": "Daily reminders section title" },
+
+  "dailyRemindersSubtitle": "Receive daily reminders at 5:00 PM and 8:00 PM to record work entries.",
+  "@dailyRemindersSubtitle": { "description": "Daily reminders description" },
+
+  "remindersEnabledNotice": "Reminders active: 5:00 PM & 8:00 PM daily",
+  "@remindersEnabledNotice": { "description": "Reminders active status text" },
+
+  "remindersDisabledNotice": "Reminders are turned off",
+  "@remindersDisabledNotice": { "description": "Reminders disabled status text" },
+
+  "produce": "Produce",
+  "@produce": { "description": "Produce management bottom nav label" },
+
+  "produceDashboard": "Produce Dashboard",
+  "@produceDashboard": { "description": "Produce dashboard title" },
+
+  "merchants": "Merchants",
+  "@merchants": { "description": "Merchants label" },
+
+  "monthlyRecords": "Monthly Records",
+  "@monthlyRecords": { "description": "Monthly records label" },
+
+  "settlement": "Settlement",
+  "@settlement": { "description": "Settlement label" },
+
+  "addMerchant": "Add Merchant",
+  "@addMerchant": { "description": "Add merchant button" },
+
+  "editMerchant": "Edit Merchant",
+  "@editMerchant": { "description": "Edit merchant button" },
+
+  "merchantName": "Merchant Name",
+  "@merchantName": { "description": "Merchant name field label" },
+
+  "merchantNameRequired": "Merchant name is required",
+  "@merchantNameRequired": { "description": "Validation error for merchant name" },
+
+  "deliveries": "Deliveries",
+  "@deliveries": { "description": "Deliveries label" },
+
+  "recordDelivery": "Record Delivery",
+  "@recordDelivery": { "description": "Record delivery button" },
+
+  "deliveryDate": "Delivery Date",
+  "@deliveryDate": { "description": "Delivery date field label" },
+
+  "addProduct": "Add Product",
+  "@addProduct": { "description": "Add product button" },
+
+  "productName": "Product Name",
+  "@productName": { "description": "Product name field label" },
+
+  "quantity": "Quantity",
+  "@quantity": { "description": "Quantity field label" },
+
+  "unit": "Unit",
+  "@unit": { "description": "Unit field label" },
+
+  "unsettledProduce": "Unsettled Produce",
+  "@unsettledProduce": { "description": "Unsettled produce label" },
+
+  "reconcileQuantity": "Reconcile Quantity",
+  "@reconcileQuantity": { "description": "Reconcile quantity button" },
+
+  "reconciledPeriod": "Reconciled Period",
+  "@reconciledPeriod": { "description": "Reconciled period field label" },
+
+  "agreedAmount": "Agreed Total Amount (NPR)",
+  "@agreedAmount": { "description": "Agreed total amount field label" },
+
+  "amountReceivedToday": "Amount Received Today (NPR)",
+  "@amountReceivedToday": { "description": "Amount received today field label" },
+
+  "remainingAmount": "Remaining Balance",
+  "@remainingAmount": { "description": "Remaining balance label" },
+
+  "statusUnpaid": "Unpaid",
+  "@statusUnpaid": { "description": "Unpaid status" },
+
+  "statusPartial": "Partially Paid",
+  "@statusPartial": { "description": "Partially paid status" },
+
+  "statusPaid": "Fully Paid",
+  "@statusPaid": { "description": "Fully paid status" },
+
+  "outstandingProduceReport": "Outstanding Produce Report",
+  "@outstandingProduceReport": { "description": "Outstanding produce report title" },
+
+  "outstandingPaymentReport": "Outstanding Payment Report",
+  "@outstandingPaymentReport": { "description": "Outstanding payment report title" },
+
+  "settlementReceipt": "Settlement Receipt",
+  "@settlementReceipt": { "description": "Settlement receipt title" },
+
+  "allTimeReport": "All-Time Produce Report",
+  "@allTimeReport": { "description": "All-time report title" },
+
+  "yearlyIncomeSummary": "Yearly Income Summary",
+  "@yearlyIncomeSummary": { "description": "Yearly income summary title" },
+
+  "noMerchantsFound": "No merchants found",
+  "@noMerchantsFound": { "description": "Empty state for merchants" },
+
+  "noDeliveriesFound": "No deliveries found",
+  "@noDeliveriesFound": { "description": "Empty state for deliveries" },
+
+  "noSettlementsFound": "No settlements found",
+  "@noSettlementsFound": { "description": "Empty state for settlements" },
+
+  "settleSelected": "Settle Selected Items",
+  "@settleSelected": { "description": "Settle selected items button" },
+
+  "selectItemsToSettle": "Select items to reconcile",
+  "@selectItemsToSettle": { "description": "Select items prompt" },
+
+  "customUnit": "Custom Unit",
+  "@customUnit": { "description": "Custom unit label" },
+
+  "notes": "Notes",
+  "@notes": { "description": "Notes field label" },
+
+  "searchWorkTypes": "Search work types...",
+  "@searchWorkTypes": { "description": "Search placeholder in work type picker" },
+
+  "noWorkTypesFound": "No matching work types found.",
+  "@noWorkTypesFound": { "description": "Empty state when work type search has no results" },
+
+  "noWorkTypesYet": "No work types added yet.",
+  "@noWorkTypesYet": { "description": "Empty state when no work types exist" }
+}
+
+

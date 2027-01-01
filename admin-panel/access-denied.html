@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="robots" content="noindex, nofollow">
+  <title>Access Denied — Hisab Kitab Developer Admin</title>
+  <link rel="stylesheet" href="/css/styles.css">
+</head>
+<body>
+
+<div class="access-denied-page">
+  <div class="access-denied-card">
+    <div class="access-denied-icon">🔐</div>
+    <h2 style="margin-bottom: 0.5rem;">Access Denied</h2>
+    <p class="text-muted mb-4" id="reason-message">
+      This panel is restricted to the platform developer administrator.
+    </p>
+
+    <div class="banner danger mb-4" id="reason-detail" role="alert">
+      <span class="banner-icon">⛔</span>
+      <div id="reason-detail-text">You do not have permission to access this panel.</div>
+    </div>
+
+    <button class="btn btn-primary" id="btn-sign-out" style="width:100%;justify-content:center;">
+      Sign out and try a different account
+    </button>
+
+    <p class="text-xs text-muted mt-4">
+      Only the authorized developer administrator (sauravkarki279@gmail.com) can access this global operational panel. Ordinary users manage their accounts within the mobile Android app.
+    </p>
+  </div>
+</div>
+
+<script type="module">
+  import { signOut } from '/js/auth.js';
+
+  // Parse reason and detail from URL query string
+  const params  = new URLSearchParams(window.location.search);
+  const reason  = params.get('reason') || 'unknown';
+  const detail  = params.get('detail') || '';
+
+  const messages = {
+    'not-developer': detail || 'This Google account is not registered as an authorized developer administrator.',
+    'error':         detail ? `An error occurred: ${detail}` : 'An error occurred while verifying developer permissions.',
+    'unknown':       'Your account does not have permission to access this panel.',
+  };
+
+  document.getElementById('reason-detail-text').textContent =
+    messages[reason] || messages['unknown'];
+
+  document.getElementById('btn-sign-out').addEventListener('click', () => {
+    signOut();
+  });
+</script>
+
+</body>
+</html>
